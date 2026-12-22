@@ -1,8 +1,8 @@
 # 12V to 5V Synchronous Buck Converter
 
-A 5V, 3A synchronous buck converter built around the Renesas ISL6545A voltage-mode PWM controller with external MOSFETs, designed end to end in KiCad.
+A 5V, 3A synchronous buck converter built around the Renesas ISL6545A voltage-mode PWM controller with external MOSFETs, laid out in KiCad.
 
-I took this board from schematic capture through a custom controller symbol, footprint and 3D model assignment, two-layer placement and routing, DRC, and fabrication outputs. Most of the design effort went into the layout decisions that make or break a switching converter: the hot loop, the switch node, the ground plane, and the feedback path.
+My work on this board was the design calculations and the two-layer PCB layout. I did not draw the schematic or select the parts. Most of my effort went into the layout decisions that make or break a switching converter: the hot loop, the switch node, the ground plane, and the feedback path.
 
 **Status:** Designed and DRC-clean. Not yet fabricated or tested. The plan for bring-up is at the end of this page.
 
@@ -36,7 +36,7 @@ The switch node copper is only wide where load current actually flows (Q1 source
 J1 feeds the bulk cap (C7) first and then the FETs, so the bulk capacitor sits in the current path rather than on a side branch.
 
 ### Compensation
-The datasheet's typical application shows Type II compensation, but with a low-ESR polymer output cap the ESR zero sits too high for Type II to give comfortable phase margin across part tolerances. I added R3 and C5 across the upper feedback resistor to make it Type III, which is what the datasheet recommends for general use. Values follow the datasheet's design procedure. Stability still needs to be confirmed with a load step once the board is built.
+The datasheet's typical application shows Type II compensation, but with a low-ESR polymer output cap the ESR zero sits too high for Type II to give comfortable phase margin across part tolerances. R3 and C5 across the upper feedback resistor make it Type III, which is what the datasheet recommends for general use. Values follow the datasheet's design procedure. Stability still needs to be confirmed with a load step once the board is built.
 
 ### Output voltage and remote sensing
 Vout = 0.6V x (1 + 2.2k / 300) = 5.0V. The top of the feedback divider connects to J2's +5V pad with its own trace (a Kelvin connection), so the converter regulates the voltage at the output terminal and no load current flows through the sense path.

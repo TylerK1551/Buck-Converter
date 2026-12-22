@@ -4136,8 +4136,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 77.47 68.58 90)
+		(lib_id "Device:C_Polarized")
+		(at 77.47 68.58 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
